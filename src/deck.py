@@ -105,12 +105,14 @@ class Carte(CarteBase):
         self.switch_gris()
 
     def enterEvent(self, event):
+        """Un phantom ne réagit pas a la souris ; sinon, même comportement que CarteBase."""
         if self.phantom:
             return
         self.entree.emit(self)
         super().enterEvent(event)
 
     def leaveEvent(self, event):
+        """Un phantom ne réagit pas a la souris ; sinon, même comportement que CarteBase."""
         if self.phantom:
             return
         self.sortie.emit(self)
@@ -293,6 +295,7 @@ class DeckPanel(QFrame):
 
     @staticmethod
     def is_evo_hero(carte):
+        '''Retourne vrai si la carte est de type evo ou hero'''
         is_evo = False
         is_hero = False
         if carte.nom.split(" ")[0] == "evo":
@@ -303,6 +306,7 @@ class DeckPanel(QFrame):
         return is_evo, is_hero
 
     def rajouter(self, nom):
+        '''Ajoute la carte au deck'''
         carte = CaseDeck(nom, CARTES[nom])
         carte.click.connect(self.rajouter)
         for index, case in self.deck.items():
@@ -331,6 +335,7 @@ class DeckPanel(QFrame):
                 break
 
     def enlever(self, index, carte):
+        '''Enleve la carte du deck'''
         if carte in self.deck.values():
             self.parent.cartes[carte.nom].gris = False
             self.parent.cartes[carte.nom].switch_gris()
@@ -374,6 +379,7 @@ class ControleNiveau(QWidget):
         layout.addWidget(btn_d)
 
     def changer_niveau(self, changement: int):
+        '''change le niveau de la carte'''
         nouveau = self.carte.niveau + changement
         self.carte.niveau = max(1, min(16, nouveau))
         self.label.setText(str(self.carte.niveau))

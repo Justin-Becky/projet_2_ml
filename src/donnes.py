@@ -31,12 +31,14 @@ def load_cache(file):
     return cache
 
 def save_cache(file):
+    '''Sauvegarde les donnees des joueurs dans un fichier CSV'''
     fichier_temp = file + ".tmp"
     with open(fichier_temp, 'w', encoding='utf-8') as f:
         json.dump(player_tags, f, ensure_ascii=False, indent=2)
     os.replace(fichier_temp, file)
 
 def telecharger_joueur(player_tag: str):
+    '''Recherche les statistiques du joueur sur l'API officiel de Clash Royale'''
     url = f'https://proxy.royaleapi.dev/v1/players/{player_tag.replace('#', '%23')}'
     for essai in range(NB_ESSAIS):
         try:
@@ -79,6 +81,7 @@ def player_info(player_tag: str) -> tuple:
     return player_tags[player_tag][0], player_tags[player_tag][1]
 
 def telecharger_joueurs(tags):
+    '''Trouve les joueurs qu'il faut telecharger et fait ainsi'''
     joueurs_manquants = [tag for tag in tags if tag not in player_tags]
     print(f"{len(tags)} joueurs uniques, {len(joueurs_manquants)} joueurs à téléchargé.")
 
@@ -91,6 +94,7 @@ def telecharger_joueurs(tags):
             print(f"{debut + len(lot)}/{len(joueurs_manquants)}")
 
 def randomize_players(file):
+    '''Change les noms des colonnes du fichier et echange les joueurs une fois sur deux'''
     new_column_names = [
                         'Joueur_A', 'Joueur_B', 'Date', 'game_mode', 'Joueur_A_carte_1', 'Joueur_A_carte_2',
                         'Joueur_A_carte_3', 'Joueur_A_carte_4', 'Joueur_A_carte_5', 'Joueur_A_carte_6',

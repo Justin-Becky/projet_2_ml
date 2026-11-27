@@ -39,6 +39,7 @@ class RegressionLineaire:
         return f"RegressionLineaire(nom={self.nom!r}, nb_igne={self.nb_ligne})"
 
     def train(self, fichier: str = FICHIER_FINALE):
+        '''entraine le modele avec le fichier'''
         df = pd.read_parquet(fichier)
         df = df.dropna()
         df = df.head(self.nb_ligne)
@@ -79,6 +80,7 @@ class RegressionLineaire:
                                       "Le modèle ne peut pas en tenir compte.")
 
     def predict(self, winrate_a, cartes_a, niveaux_a, winrate_b, cartes_b, niveaux_b) -> float:
+        '''retourne la chance que le joueur A gagne selon ses predictions'''
         self.valider_joueur(winrate_a, cartes_a, niveaux_a)
         self.valider_joueur(winrate_b, cartes_b, niveaux_b)
         partie = {'Joueur_A_winrate': winrate_a, 'Joueur_B_winrate': winrate_b}
@@ -92,6 +94,7 @@ class RegressionLineaire:
         return float(self.modele.predict_proba(x)[0, 1])
 
     def calculer_score(self, x_test, y_test):
+        '''retourne le score du modele, soit le pourcentage de precision'''
         score = self.modele.score(x_test, y_test)
         self.score = score
 
@@ -116,6 +119,7 @@ class RegressionLineaire:
         }
 
     def save_model(self):
+        '''enregistre les donnees du modele dans metadonnees'''
         os.makedirs(dossier_modeles, exist_ok=True)
         fichier = os.path.join(dossier_modeles, self.nom + ".joblib")
         joblib.dump(self, fichier)
@@ -128,6 +132,7 @@ class RegressionLineaire:
 
     @staticmethod
     def load(fichier):
+        '''retourne le joblib du modele voulu'''
         if not os.path.exists(fichier):
             raise ModeleIntrouvableError(f"Modèle introuvable : {os.path.basename(fichier)}. "
                                          "Entraîne-le dans l'onglet Entraînement.")
@@ -136,6 +141,7 @@ class RegressionLineaire:
     # pour toi Louis cadeau pour utiliser la classe
     @staticmethod
     def charger_ou_entrainer(nom, nb_ligne, forcer=False):
+        '''charge ou entraine le modele selon forcer'''
         fichier = os.path.join(dossier_modeles, nom + ".joblib")
         if os.path.exists(fichier) and not forcer:
             return RegressionLineaire.load(fichier)

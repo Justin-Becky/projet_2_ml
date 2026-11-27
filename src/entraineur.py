@@ -19,6 +19,7 @@ for mod in mod_temp:
     MODELS.append(lire_metadonnees(mod))
 
 class TrainWorker(QThread):
+    '''Thread pour animation de train'''
     termine = Signal(str)
     echec = Signal(str)
 
@@ -28,6 +29,7 @@ class TrainWorker(QThread):
         self.nb_lignes = nb_lignes
 
     def run(self):
+        '''entraine le modele choisi'''
         try:
             RegressionLineaire.charger_ou_entrainer(self.nom, self.nb_lignes, forcer=True)
             self.termine.emit(self.nom)
@@ -82,11 +84,13 @@ class Entraineur(QVBoxLayout):
 
     @staticmethod
     def create_divider():
+        '''retourne un diviseur pour le layout'''
         divider = QFrame()
         divider.setFrameShape(QFrame.Shape.VLine)
         return divider
 
     def create_model_layout(self):
+        '''genere le layout pour le choix de model et ses statistiques'''
         model_layout = QVBoxLayout()
         model_layout.setSpacing(8)
         for model in MODELS:
@@ -110,6 +114,7 @@ class Entraineur(QVBoxLayout):
         return model_layout
 
     def create_stats(self):
+        '''genere l'ensemble des statistiques pour les modeles'''
         stats = QVBoxLayout()
         stats.setSpacing(8)
         stats.addLayout(self.create_stat('Name', self.name_label))
@@ -119,6 +124,7 @@ class Entraineur(QVBoxLayout):
         return stats
 
     def create_stat(self, stat_name: str, data):
+        '''genere un label pour la statistique voule'''
         layout = QVBoxLayout()
         layout.setSpacing(0)
         name_label = QLabel(f'{stat_name} :')
@@ -128,6 +134,7 @@ class Entraineur(QVBoxLayout):
         return layout
 
     def update_stats(self):
+        '''change les statistiques pour celles du modele choisi'''
         self.current_model = self.model_select.currentData()
         self.name_label.setText(self.current_model['nom'])
         self.time_label.setText(str(round(self.current_model['temps_entrainement'], 2)))
@@ -136,6 +143,7 @@ class Entraineur(QVBoxLayout):
         self.update_confusion()
 
     def create_comparison(self):
+        '''cree le layout pour les graphs de comparaison'''
         comp_layout = QVBoxLayout()
         comp_layout.setSpacing(8)
 
@@ -151,6 +159,7 @@ class Entraineur(QVBoxLayout):
         return comp_layout
 
     def create_comp_graph(self):
+        '''cree le graph de comparaison'''
         layout = QVBoxLayout()
         layout.setSpacing(4)
 
@@ -174,6 +183,7 @@ class Entraineur(QVBoxLayout):
         return layout
 
     def matrice_de_confusion(self):
+        '''cree la matrice de confusion'''
         layout = QVBoxLayout()
         layout.setSpacing(4)
 
@@ -189,6 +199,7 @@ class Entraineur(QVBoxLayout):
         return layout
 
     def update_confusion(self):
+        '''change la matrice de confusion pour celle du modele choisi'''
         ax = self.cm_ax
         ax.clear()
 
@@ -215,6 +226,7 @@ class Entraineur(QVBoxLayout):
         self.cm_canvas.draw_idle()
 
     def create_train_button(self):
+        '''cree le bouton Train'''
         self.train_button = QPushButton('TRAIN')
         self.train_button.setFont(self.train_font)
         self.train_button.setFixedHeight(120)
@@ -223,6 +235,7 @@ class Entraineur(QVBoxLayout):
 
     @staticmethod
     def create_train():
+        '''cree l'image du train'''
         n = random.randint(1, 10)
         head = QPixmap(TRAIN_IMAGES[0])
         body = QPixmap(TRAIN_IMAGES[1])
@@ -242,6 +255,7 @@ class Entraineur(QVBoxLayout):
         return train
 
     def train(self):
+        '''entraine le modele choisi'''
         if self.worker and self.worker.isRunning():
             return
 
@@ -254,6 +268,7 @@ class Entraineur(QVBoxLayout):
         self.worker.start()
 
     def animer_train(self):
+        '''anime le train'''
         if self.animation and self.animation.state() == QPropertyAnimation.State.Running:
             return
 
@@ -277,6 +292,8 @@ class Entraineur(QVBoxLayout):
         self.animation.start()
 
     def on_train_termine(self, nom):
+        '''cherche les statistiques du modele apres avoir ete entraine'''
+
         meta = lire_metadonnees(nom)
 
         i = self.model_select.findText(nom)
@@ -291,5 +308,6 @@ class Entraineur(QVBoxLayout):
         self.train_button.setEnabled(True)
 
     def on_train_echec(self, message):
+        '''renvoie un message d'erreur'''
         self.train_button.setEnabled(True)
         QMessageBox.critical(self.train_button, 'Erreur d\'entraînement', message)

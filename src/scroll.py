@@ -3,8 +3,7 @@ from PySide6.QtGui import Qt
 
 def scroll_area(layout=None):
     """
-
-
+    retourne un scroll area ainsi que le layout pour son contenu
     """
     if layout is None:
         layout = QVBoxLayout()
