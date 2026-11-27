@@ -81,3 +81,4 @@ FICHIER_FINALE = os.path.join(DOSSIER_SRC, "..", "donnees", "data_set_final.parq
 FICHIER_DONNEES = os.path.join(DOSSIER_SRC, "..", "donnees", "2026-06-21_1.parquet")
 player_cache_file = os.path.join(DOSSIER_SRC, "..", "donnees", "player_cache.json")
 FICHIER_HISTORIQUE = os.path.join(DOSSIER_SRC, "..", "donnees", "historique.csv")
+DOSSIER_GRAPHIQUES = os.path.join(DOSSIER_SRC, "..", "graphiques")

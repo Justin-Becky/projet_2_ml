@@ -8,7 +8,7 @@ from config import TABS_NAME, COLONNES_NIVEAUX, FICHIER_FINALE
 from scroll import scroll_area
 from deck import CreationDeck
 from entraineur import Entraineur
-
+from analyse import charger_parties, toutes_les_figures
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -47,9 +47,10 @@ class MainWindow(QMainWindow):
         scroll, contenu_layout = scroll_area()
         self.tabs.addTab(scroll, "Comparaison joueur")
 
-        for _ in range(2):
-            canevas = Canevas()
-            canevas.setMinimumHeight(500)
+        df = charger_parties()
+        for creer_figure in toutes_les_figures(df).values():
+            canevas = Canevas(creer_figure)
+            canevas.setMinimumHeight(450)
             contenu_layout.addWidget(canevas)
 
         layout.addWidget(self.tabs)
@@ -83,42 +84,9 @@ class MainWindow(QMainWindow):
 
 
 class Canevas(FigureCanvas):
-    def __init__(self, graphique=None):
-        super().__init__()
-        if graphique is None:
-            self.creer_graphique_exemple()
-
-    def creer_graphique_exemple(self):
-        """
-        Cette fonction va prendre l'id du gagnant et du perdant des dix premières parties et compare
-        le niveau moyen de ces cartes avec un diagramme à bande. Avant de rajouter ce graphique au canevas.
-
-        Retourne None
-        """
-        # les titres des colonnes qu'on a besoin, soit l'id des gagnants, des perdants et le niveau de chaque carte
-        # du gagnant et du perdant.
-        colonnes = ["Joueur_A", "Joueur_B"] + COLONNES_NIVEAUX
-
-        # Les dix premières lignes des colonnes voulues
-        df = pd.read_parquet(FICHIER_FINALE, columns=colonnes).head(10)
-
-        colonnes_loser = [f"Joueur_A_niveau_carte_{i}" for i in range(1, 9)]
-        colonnes_winner = [f"Joueur_B_niveau_carte_{i}" for i in range(1, 9)]
-
-        df_graphique = pd.DataFrame({
-            "match": df["Joueur_A"].astype(str) + "/" + df["Joueur_B"].astype(str),
-            "Gagnant": df[colonnes_winner].mean(axis=1),  # calcul la moyenne des cartes du gagnant
-            "Perdant": df[colonnes_loser].mean(axis=1),  # calcul la moyenne des cartes du perdant
-        })
-
-        figure = Figure(figsize=(5, 5))
-        self.figure = figure
-        ax = figure.add_subplot()
-
-        df_graphique.plot(x="match", kind="bar", ax=ax, rot=45)
-        ax.set_ylabel("Niveau moyen des cartes")
-        ax.set_title("Niveau moyen : gagnant vs perdant")
-        figure.tight_layout()
+    """Affiche une figure Matplotlib dans l'interface."""
+    def __init__(self, figure: Figure):
+        super().__init__(figure)
 
     def wheelEvent(self, event):
         # Ignore le wheelEvent pour le laisser au QScrollArea
