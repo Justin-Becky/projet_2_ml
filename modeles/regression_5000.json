@@ -227,16 +227,16 @@
       1.0
     ]
   },
-  "score": 0.653,
-  "temps_entrainement": 0.1176180001348257,
+  "score": 0.67,
+  "temps_entrainement": 1.032447500001581,
   "matrice_confusion": [
     [
-      334,
-      193
+      347,
+      153
     ],
     [
-      154,
-      319
+      177,
+      323
     ]
   ]
 }
