@@ -43,8 +43,8 @@ class CarteBase(QLabel, metaclass=MetaCarteAbstraite):
     def chemin_image(self) -> str:
         """Renvoie le chemin de l'image de la carte, ou de la case vide si la case n'a pas de carte."""
         if self.nom is None or self.nom == "case_vide":
-            return "Images/case_vide.png"
-        return f"Images/cartes_clash_royale/{self.nom}_{self.index}.png"
+            return "images/case_vide.png"
+        return f"images/cartes_clash_royale/{self.nom}_{self.index}.png"
 
     def afficher_image(self, chemin: str, n: int) -> None:
         """Affiche l'image du chemin donné, redimensionnée à n pixels au maximum (proportions gardées)."""
