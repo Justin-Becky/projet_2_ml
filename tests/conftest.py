@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from config import FICHIER_FINALE
-from modele import RegressionLineaire
+from modele import RegressionLogistique
 
 # Assez de parties pour un modèle réaliste, assez peu pour que les tests restent rapides
 NB_LIGNES_TEST = 5000
@@ -22,9 +22,9 @@ def donnees() -> pd.DataFrame:
 
 
 @pytest.fixture(scope="session")
-def modele_entraine(donnees) -> RegressionLineaire:
+def modele_entraine(donnees) -> RegressionLogistique:
     """Un modèle entraîné une seule fois sur les 5000 premières parties du vrai jeu de données."""
-    modele = RegressionLineaire("modele_test", NB_LIGNES_TEST)
+    modele = RegressionLogistique("modele_test", NB_LIGNES_TEST)
     modele.train(FICHIER_FINALE)
     return modele
 

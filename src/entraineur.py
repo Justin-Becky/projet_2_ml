@@ -10,7 +10,7 @@ from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 
 import modele
 from config import TRAIN_IMAGES
-from modele import RegressionLineaire, lire_metadonnees
+from modele import RegressionLogistique, lire_metadonnees
 import qt_themes
 
 MODELS = []
@@ -31,7 +31,7 @@ class TrainWorker(QThread):
     def run(self):
         '''entraine le modele choisi'''
         try:
-            RegressionLineaire.charger_ou_entrainer(self.nom, self.nb_lignes, forcer=True)
+            RegressionLogistique.charger_ou_entrainer(self.nom, self.nb_lignes, forcer=True)
             self.termine.emit(self.nom)
         except Exception as e:
             self.echec.emit(str(e))

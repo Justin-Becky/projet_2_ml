@@ -18,7 +18,7 @@ NIVEAUX_A = [f'Joueur_A_niveau_carte_{i}' for i in range(1, 9)]
 NIVEAUX_B = [f'Joueur_B_niveau_carte_{i}' for i in range(1, 9)]
 
 
-class RegressionLineaire:
+class RegressionLogistique:
     def __init__(self, nom, nb_igne):
         self.nom = nom
         self.nb_ligne = nb_igne
@@ -36,10 +36,10 @@ class RegressionLineaire:
         return f"{self.nom} : {self.score:.1%} de bonnes prédictions ({self.nb_ligne} lignes)"
 
     def __repr__(self) -> str:
-        return f"RegressionLineaire(nom={self.nom!r}, nb_igne={self.nb_ligne})"
+        return f"RegressionLogistique(nom={self.nom!r}, nb_igne={self.nb_ligne})"
 
     def train(self, fichier: str = FICHIER_FINALE):
-        '''entraine le modele avec le fichier'''
+        """entraine le modele avec le fichier"""
         df = pd.read_parquet(fichier)
         df = df.dropna()
         df = df.head(self.nb_ligne)
@@ -144,9 +144,9 @@ class RegressionLineaire:
         '''charge ou entraine le modele selon forcer'''
         fichier = os.path.join(dossier_modeles, nom + ".joblib")
         if os.path.exists(fichier) and not forcer:
-            return RegressionLineaire.load(fichier)
+            return RegressionLogistique.load(fichier)
 
-        modele = RegressionLineaire(nom, nb_ligne)
+        modele = RegressionLogistique(nom, nb_ligne)
         modele.train()
         modele.save_model()
         return modele

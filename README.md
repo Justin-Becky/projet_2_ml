@@ -133,7 +133,7 @@ projet_2_ml/
 
 | Classe | Fichier | Rôle |
 |---|---|---|
-| `RegressionLineaire` | `modele.py` | Modèle (pipeline `StandardScaler` + `LogisticRegression`) : entraînement, score, matrice de confusion, prédiction, validation des saisies, sauvegarde et métadonnées. Malgré son nom, c'est une **régression logistique**. |
+| `RegressionLogistique` | `modele.py` | Modèle (pipeline `StandardScaler` + `LogisticRegression`) : entraînement, score, matrice de confusion, prédiction, validation des saisies, sauvegarde et métadonnées.|
 | `CarteBase` | `deck.py` | Classe parente **abstraite** des images de cartes (nom, index, clic, `__str__`, `__repr__`). Méthode abstraite `scale_pix`. |
 | `Carte`, `CaseDeck` | `deck.py` | Classes enfants de `CarteBase` : une carte de la liste (survol, gris) et une case du deck (niveau). Chacune redéfinit `scale_pix` (polymorphisme). |
 | `DeckPanel`, `CreationDeck`, `ControleNiveau` | `deck.py` | Un deck de 8 cases, l'onglet Prédiction complet et les boutons de niveau |

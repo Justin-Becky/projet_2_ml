@@ -3,7 +3,7 @@ import os
 
 import pytest
 from exceptions import DonneeInvalideError, ModeleIntrouvableError, ProjetError
-from modele import RegressionLineaire, lire_metadonnees, lister_modeles
+from modele import RegressionLogistique, lire_metadonnees, lister_modeles
 
 # ---------- entraînement ----------
 
@@ -23,7 +23,7 @@ def test_score_meilleur_que_le_hasard(modele_entraine):
 
 def test_train_fichier_absent_leve_une_erreur(tmp_path):
     """Cas d'erreur : le jeu de données n'existe pas."""
-    modele = RegressionLineaire("absent", 100)
+    modele = RegressionLogistique("absent", 100)
     with pytest.raises(FileNotFoundError):
         modele.train(str(tmp_path / "inexistant.parquet"))
 
@@ -81,7 +81,7 @@ def test_sauvegarde_puis_chargement_donne_la_meme_prediction(modele_entraine, de
     """Cas usuel : un modèle rechargé depuis le .joblib prédit exactement la même chose."""
     cartes, niveaux = deck_valide
     fichier = modele_entraine.save_model()
-    recharge = RegressionLineaire.load(fichier)
+    recharge = RegressionLogistique.load(fichier)
 
     avant = modele_entraine.predict(0.6, cartes, niveaux, 0.4, cartes, niveaux)
     apres = recharge.predict(0.6, cartes, niveaux, 0.4, cartes, niveaux)
@@ -104,7 +104,7 @@ def test_metadonnees_json_contient_les_bonnes_informations(modele_entraine, doss
 def test_charger_modele_absent_leve_modele_introuvable(tmp_path):
     """Cas d'erreur : charger un .joblib qui n'existe pas."""
     with pytest.raises(ModeleIntrouvableError):
-        RegressionLineaire.load(str(tmp_path / "absent.joblib"))
+        RegressionLogistique.load(str(tmp_path / "absent.joblib"))
 
 
 def test_modele_introuvable_est_aussi_une_erreur_du_projet_et_de_fichier():
@@ -135,4 +135,4 @@ def test_str_et_repr(modele_entraine):
     """Méthodes spéciales : __str__ pour un humain, __repr__ pour déboguer."""
     assert "modele_test" in str(modele_entraine)
     assert "%" in str(modele_entraine)
-    assert repr(modele_entraine).startswith("RegressionLineaire(")
+    assert repr(modele_entraine).startswith("RegressionLogistique(")

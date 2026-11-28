@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QGridLayout, QLabel, QPushButton, QSpinBox, QWidget, QDialog, QVBoxLayout, \
     QTableWidget, QTableWidgetItem, QHeaderView
 
-from modele import RegressionLineaire
+from modele import RegressionLogistique
 from config import dossier_modeles
 from historique import COLONNES_HISTORIQUE, ajouter_prediction, creer_entree, lire_historique
 from exceptions import ProjetError
@@ -82,11 +82,11 @@ class PanneauPrediction(QWidget):
             self.choix_modele.addItem("Aucun modèle : entraîne-en un d'abord")
             self.bouton_predire.setEnabled(False)
 
-    def modele_choisi(self) -> RegressionLineaire:
+    def modele_choisi(self) -> RegressionLogistique:
         """Charge le modèle choisi la première fois, puis le garde en mémoire."""
         fichier = self.choix_modele.currentData()
         if fichier not in self.modeles:
-            self.modeles[fichier] = RegressionLineaire.load(fichier)
+            self.modeles[fichier] = RegressionLogistique.load(fichier)
         return self.modeles[fichier]
 
     def predire(self):
