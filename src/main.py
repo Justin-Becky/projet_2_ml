@@ -2,11 +2,11 @@ import os
 from PySide6.QtWidgets import QApplication
 
 from modele import RegressionLogistique
-from donnes import randomize_players, save_cache, player_cache_file
 from interface import MainWindow
 from config import FICHIER_DONNEES, FICHIER_FINALE
 
 if not os.path.exists(FICHIER_FINALE):
+    from donnes import randomize_players, save_cache, player_cache_file
     if os.path.exists(FICHIER_DONNEES):
         try:
             randomize_players(FICHIER_DONNEES)
